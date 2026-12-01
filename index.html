@@ -34,6 +34,13 @@ footer{text-align:center;color:#60716e;font-size:12px;line-height:1.5;margin-top
 <article class="card"><div class="label">Radiación UV (RAW)</div><div class="value"><span id="uv">--</span></div><div class="note">Lectura RAW, no índice UV calibrado</div></article>
 <article class="card"><div class="label">Lluvia acumulada</div><div class="value"><span id="lluviaTotal">--</span><span class="unit"> mm</span></div><div class="note">Acumulado registrado por Arduino</div></article>
 </section>
+<h2>Calidad del aire</h2>
+<section class="grid">
+<article class="card"><div class="label">Dióxido de carbono (CO₂)</div><div class="value"><span id="co2">--</span><span class="unit"> ppm</span></div><div class="note">Sensor SCD41</div></article>
+<article class="card"><div class="label">Partículas PM1.0</div><div class="value"><span id="pm1">--</span><span class="unit"> µg/m³</span></div><div class="note">Pendiente de conectar el sensor SEN0460</div></article>
+<article class="card"><div class="label">Partículas PM2.5</div><div class="value"><span id="pm25">--</span><span class="unit"> µg/m³</span></div><div class="note">Pendiente de conectar el sensor SEN0460</div></article>
+<article class="card"><div class="label">Partículas PM10</div><div class="value"><span id="pm10">--</span><span class="unit"> µg/m³</span></div><div class="note">Pendiente de conectar el sensor SEN0460</div></article>
+</section>
 <h2>Evolución meteorológica</h2><section class="charts">
 <article class="chart"><h3>Temperatura</h3><iframe loading="lazy" title="Temperatura" src="https://thingspeak.mathworks.com/channels/3278487/charts/1?bgcolor=%23ffffff&color=%2300A69E&dynamic=true&days=1&title=&yaxis=Temperatura%20(%C2%B0C)&xaxis=Hora"></iframe></article>
 <article class="chart"><h3>Humedad</h3><iframe loading="lazy" title="Humedad" src="https://thingspeak.mathworks.com/channels/3278487/charts/2?bgcolor=%23ffffff&color=%2300A69E&dynamic=true&days=1&title=&yaxis=Humedad%20(%25)&xaxis=Hora"></iframe></article>
@@ -41,11 +48,49 @@ footer{text-align:center;color:#60716e;font-size:12px;line-height:1.5;margin-top
 <article class="chart"><h3>Velocidad del viento</h3><iframe loading="lazy" title="Viento" src="https://thingspeak.mathworks.com/channels/3278487/charts/7?bgcolor=%23ffffff&color=%2300A69E&dynamic=true&days=1&title=&yaxis=Viento%20(km%2Fh)&xaxis=Hora"></iframe></article>
 <article class="chart"><h3>Lluvia · últimos 5 minutos</h3><iframe loading="lazy" title="Lluvia" src="https://thingspeak.mathworks.com/channels/3278487/charts/6?bgcolor=%23ffffff&color=%2300A69E&dynamic=true&days=1&title=&yaxis=Lluvia%20(mm)&xaxis=Hora"></iframe></article>
 <article class="chart"><h3>Radiación UV (RAW)</h3><iframe loading="lazy" title="UV" src="https://thingspeak.mathworks.com/channels/3278487/charts/4?bgcolor=%23ffffff&color=%2300A69E&dynamic=true&days=1&title=&yaxis=Lectura%20RAW&xaxis=Hora"></iframe></article>
-</section><footer>Proyecto educativo de observación meteorológica · IES La Torreta<br>Los datos se actualizan automáticamente cada minuto. Fuente: estación meteorológica del centro.</footer>
+</section>
+<h2>Evolución de la calidad del aire</h2><section class="charts">
+<article class="chart"><h3>Dióxido de carbono (CO₂)</h3><iframe loading="lazy" title="CO2" src="https://thingspeak.mathworks.com/channels/3604787/charts/1?bgcolor=%23ffffff&color=%2300A69E&dynamic=true&days=1&title=&yaxis=CO2%20(ppm)&xaxis=Hora"></iframe></article>
+<article class="chart"><h3>Partículas PM1.0</h3><iframe loading="lazy" title="PM1.0" src="https://thingspeak.mathworks.com/channels/3604787/charts/2?bgcolor=%23ffffff&color=%2300A69E&dynamic=true&days=1&title=&yaxis=PM1.0%20(ug%2Fm3)&xaxis=Hora"></iframe></article>
+<article class="chart"><h3>Partículas PM2.5</h3><iframe loading="lazy" title="PM2.5" src="https://thingspeak.mathworks.com/channels/3604787/charts/3?bgcolor=%23ffffff&color=%2300A69E&dynamic=true&days=1&title=&yaxis=PM2.5%20(ug%2Fm3)&xaxis=Hora"></iframe></article>
+<article class="chart"><h3>Partículas PM10</h3><iframe loading="lazy" title="PM10" src="https://thingspeak.mathworks.com/channels/3604787/charts/4?bgcolor=%23ffffff&color=%2300A69E&dynamic=true&days=1&title=&yaxis=PM10%20(ug%2Fm3)&xaxis=Hora"></iframe></article>
+</section>
+<footer>Proyecto educativo de observación meteorológica y calidad del aire · IES La Torreta<br>Los datos se actualizan automáticamente cada minuto. Fuente: estación del centro.</footer>
 </main>
 <script>
-const FEED_URL="https://api.thingspeak.com/channels/3278487/feeds/last.json";
+const FEED_METEO="https://api.thingspeak.com/channels/3278487/feeds/last.json";
+const FEED_AIRE="https://api.thingspeak.com/channels/3604787/feeds/last.json";
 function poner(id,v,d=1){const e=document.getElementById(id);if(v===null||v===undefined||v===""){e.textContent="--";return;}const n=Number(v);e.textContent=Number.isFinite(n)?n.toFixed(d).replace(".",","):String(v);}
-async function actualizar(){const estado=document.getElementById("estado");try{const r=await fetch(FEED_URL,{cache:"no-store"});if(!r.ok)throw Error("HTTP "+r.status);const x=await r.json();poner("temperatura",x.field1,1);poner("humedad",x.field2,1);poner("presion",x.field3,1);poner("uv",x.field4,0);poner("lluviaTotal",x.field5,2);poner("lluvia5",x.field6,2);poner("viento",x.field7,1);document.getElementById("direccion").textContent=x.field8||"--";estado.textContent="Última lectura: "+new Date(x.created_at).toLocaleString("es-ES");}catch(e){estado.textContent="No se ha podido actualizar. Se volverá a intentar.";}}
-actualizar();setInterval(actualizar,60000);
+async function actualizar(){
+ const estado=document.getElementById("estado");
+ try{
+  const [rm,ra]=await Promise.all([
+   fetch(FEED_METEO,{cache:"no-store"}),
+   fetch(FEED_AIRE,{cache:"no-store"})
+  ]);
+  if(!rm.ok)throw Error("Error en canal meteorológico: HTTP "+rm.status);
+  if(!ra.ok)throw Error("Error en canal de calidad del aire: HTTP "+ra.status);
+  const [m,a]=await Promise.all([rm.json(),ra.json()]);
+  poner("temperatura",m.field1,1);
+  poner("humedad",m.field2,1);
+  poner("presion",m.field3,1);
+  poner("uv",m.field4,0);
+  poner("lluviaTotal",m.field5,2);
+  poner("lluvia5",m.field6,2);
+  poner("viento",m.field7,1);
+  document.getElementById("direccion").textContent=m.field8||"--";
+  poner("co2",a.field1,0);
+  poner("pm1",a.field2,1);
+  poner("pm25",a.field3,1);
+  poner("pm10",a.field4,1);
+  const fechaM=m.created_at?new Date(m.created_at).toLocaleString("es-ES"):"--";
+  const fechaA=a.created_at?new Date(a.created_at).toLocaleString("es-ES"):"--";
+  estado.textContent="Última lectura meteorológica: "+fechaM+" · Calidad del aire: "+fechaA;
+ }catch(e){
+  estado.textContent="No se ha podido actualizar uno de los canales. Se volverá a intentar.";
+  console.error(e);
+ }
+}
+actualizar();
+setInterval(actualizar,60000);
 </script></body></html>
