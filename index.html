@@ -41,6 +41,16 @@ footer{text-align:center;color:#60716e;font-size:12px;line-height:1.5;margin-top
 <article class="card"><div class="label">Partículas PM2.5</div><div class="value"><span id="pm25">--</span><span class="unit"> µg/m³</span></div><div class="note">Pendiente de conectar el sensor SEN0460</div></article>
 <article class="card"><div class="label">Partículas PM10</div><div class="value"><span id="pm10">--</span><span class="unit"> µg/m³</span></div><div class="note">Pendiente de conectar el sensor SEN0460</div></article>
 </section>
+
+<h2>Cámara meteorológica</h2>
+<section class="chart">
+  <img id="fotoCamara"
+       src="./camara/ultima.jpg"
+       alt="Última fotografía de la cámara meteorológica"
+       style="width:100%;height:auto;display:block;border-radius:10px;">
+  <p class="note" id="fechaFoto">Última fotografía de la estación</p>
+</section>
+
 <h2>Evolución meteorológica</h2><section class="charts">
 <article class="chart"><h3>Temperatura</h3><iframe loading="lazy" title="Temperatura" src="https://thingspeak.mathworks.com/channels/3278487/charts/1?bgcolor=%23ffffff&color=%2300A69E&dynamic=true&days=1&title=&yaxis=Temperatura%20(%C2%B0C)&xaxis=Hora"></iframe></article>
 <article class="chart"><h3>Humedad</h3><iframe loading="lazy" title="Humedad" src="https://thingspeak.mathworks.com/channels/3278487/charts/2?bgcolor=%23ffffff&color=%2300A69E&dynamic=true&days=1&title=&yaxis=Humedad%20(%25)&xaxis=Hora"></iframe></article>
